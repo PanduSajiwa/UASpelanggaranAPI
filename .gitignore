@@ -1,0 +1,66 @@
+# CodeIgniter 4 Backend
+
+#-------------------------
+# Environment & Config
+#-------------------------
+# .env
+.env.backup
+.phpenv.ini
+
+#-------------------------
+# Temporary Files
+#-------------------------
+writable/cache/*
+!writable/cache/index.html
+
+writable/logs/*
+!writable/logs/index.html
+
+writable/session/*
+!writable/session/index.html
+
+writable/uploads/*
+!writable/uploads/index.html
+
+writable/debugbar/*
+
+php_errors.log
+
+#-------------------------
+# Dependencies
+#-------------------------
+vendor/
+composer.lock
+
+#-------------------------
+# OS & IDE
+#-------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.buildpath
+.settings/
+*.sublime-workspace
+*.sublime-project
+nbproject/
+
+#-------------------------
+# Build & Temp
+#-------------------------
+builds/*
+*.log
+*.tmp
+*.bak
+*.cache
+
+#-------------------------
+# Testing
+#-------------------------
+tests/_output/*
+tests/_support/_generated
+phpunit.xml
+.phpunit.result.cache

@@ -1,0 +1,66 @@
+=====================================
+QUICK CURL REFERENCE CARD
+=====================================
+
+🔐 LOGIN
+--------------------------------------
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"password"}'
+
+📌 GET TOKEN (Save to Variable)
+--------------------------------------
+TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"password"}' | jq -r '.data.token')
+
+echo $TOKEN
+
+📋 GET ALL PELANGGARAN
+--------------------------------------
+curl -X GET "http://localhost:8080/api/pelanggaran?page=1" \
+  -H "Authorization: Bearer $TOKEN"
+
+➕ CREATE PELANGGARAN
+--------------------------------------
+curl -X POST http://localhost:8080/api/pelanggaran \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"nama_pelanggar":"John Doe","jenis_pelanggaran":"Parkir Sembarangan","lokasi":"Jl. Sudirman","tanggal_pelanggaran":"2026-01-03","deskripsi":"Test violation","status":"pending"}'
+
+🔍 GET PELANGGARAN BY ID
+--------------------------------------
+curl -X GET http://localhost:8080/api/pelanggaran/1 \
+  -H "Authorization: Bearer $TOKEN"
+
+✏️  UPDATE PELANGGARAN
+--------------------------------------
+curl -X PUT http://localhost:8080/api/pelanggaran/1 \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"processed"}'
+
+🗑️  DELETE PELANGGARAN
+--------------------------------------
+curl -X DELETE http://localhost:8080/api/pelanggaran/1 \
+  -H "Authorization: Bearer $TOKEN"
+
+🚗 OBJEK MELINTAS - CREATE
+--------------------------------------
+curl -X POST http://localhost:8080/api/objek-melintas \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"nama_objek":"Mobil Sedan","jenis_objek":"Kendaraan","plat_nomor":"B 1234 XYZ","waktu_melintas":"2026-01-03 08:30:00","lokasi":"Jl. Gatot Subroto","kecepatan":65.5}'
+
+🚗 OBJEK MELINTAS - GET ALL
+--------------------------------------
+curl -X GET "http://localhost:8080/api/objek-melintas?page=1" \
+  -H "Authorization: Bearer $TOKEN"
+
+=====================================
+TIPS:
+- Add | jq for pretty JSON output
+- Add -i to see headers
+- Add -v for verbose debug
+=====================================
+
